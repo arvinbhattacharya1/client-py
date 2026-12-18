@@ -339,17 +339,23 @@ async def verify(
         _emit(observer, Check.TOKEN_RESPONSE, CheckResult.REJECTED)
         raise InvalidIdentity from None
     _emit(observer, Check.TOKEN_RESPONSE, scopes=tokens.scope)
+    patient_read = ("patient/Patient.r",)
+    if config.actor_kind == "practitioner":
+        patient_read += ("user/Patient.r",)
     checks = [
-        (Check.SCOPE_OPENID, "openid"),
-        (Check.SCOPE_FHIR_USER, "fhirUser"),
-        (Check.SCOPE_PATIENT_READ, "patient/Patient.r"),
+        (Check.SCOPE_OPENID, ("openid",)),
+        (Check.SCOPE_FHIR_USER, ("fhirUser",)),
+        (Check.SCOPE_PATIENT_READ, patient_read),
     ]
     if config.actor_kind == "practitioner":
-        checks.append((Check.SCOPE_PRACTITIONER_READ, "user/Practitioner.r"))
+        checks.append((Check.SCOPE_PRACTITIONER_READ, ("user/Practitioner.r",)))
+    scopes = tokens.scope.split()
     allowed = True
-    for check, permission in checks:
+    for check, permissions in checks:
         granted = any(
-            permits(scope, permission) for scope in tokens.scope.split()
+            permits(scope, permission)
+            for scope in scopes
+            for permission in permissions
         )
         allowed = allowed and granted
         _emit(
