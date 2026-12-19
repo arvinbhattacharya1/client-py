@@ -59,4 +59,4 @@ select = ["E4", "E7", "E9", "F", "I", "D2", "D3", "D4"]
 convention = "google"
 
 [dependency-groups]
-dev = ["ruff==0.15.22", "basedpyright==1.39.9", "build==1.4.0"]
+dev = ["ruff==0.17.7", "basedpyright==1.39.9", "build==1.4.0"]
