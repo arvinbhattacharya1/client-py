@@ -32,8 +32,8 @@ build-backend = "flit_core.buildapi"
 testpaths = "tests"
 
 [project.optional-dependencies]
-async = ["httpx>=0.28,<1", "msgspec>=0.21.1,<0.22"]
-smart = ["httpx>=0.28,<1", "msgspec>=0.21.1,<0.22", "pyjwt[crypto]>=2.11,<3"]
+async = ["httpx>=0.28,<1", "msgspec>=0.21.1,<0.24"]
+smart = ["httpx>=0.28,<1", "msgspec>=0.21.1,<0.24", "pyjwt[crypto]>=2.11,<3"]
 tests = [
     "pytest >= 2.5",
     "pytest-cov",
